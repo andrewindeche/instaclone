@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'navbar.html' %}
+<div class="ig-content">
+  <header class="ig-profile-header">
+    <div class="ig-profile-avatar">
+      <span class="ig-avatar ig-avatar-xl"><img src="{{ profile.profile_picture.url }}" alt=""></span>
+    </div>
+    <div class="ig-profile-details">
+      <div class="ig-profile-top">
+        <h1 class="ig-profile-username">{{ profile.user.username }}</h1>
+        {% if is_following %}
+        <a href="{% url 'unfollow' profile.id %}" class="ig-secondary-btn">Following</a>
+        {% else %}
+        <a href="{% url 'follow' profile.id %}" class="ig-primary-btn">Follow</a>
+        {% endif %}
+      </div>
+      <ul class="ig-profile-stats">
+        <li><strong>{{ posts_count }}</strong> posts</li>
+        <li><strong>{{ followers_count }}</strong> followers</li>
+        <li><strong>{{ following_count }}</strong> following</li>
+      </ul>
+      <div class="ig-profile-bio">
+        <span class="ig-profile-name">{{ profile.name|default:profile.user.username }}</span>
+        <p>{{ profile.bio }}</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="ig-profile-tabs">
+    <span class="ig-profile-tab active">POSTS</span>
+  </nav>
+
+  <div class="ig-grid">
+    {% for post in images %}
+    <a href="{% url 'index' %}#post-{{ post.id }}" class="ig-grid-item">
+      {% if post.image %}
+      <img src="{{ post.image.url }}" alt="{{ post.caption }}">
+      {% endif %}
+      <div class="ig-grid-overlay">
+        <span><i class="fa fa-heart" aria-hidden="true"></i> {{ post.total_likes }}</span>
+        <span><i class="fa fa-comment" aria-hidden="true"></i> {{ post.get_all_comments.count }}</span>
+      </div>
+    </a>
+    {% empty %}
+    <div class="ig-no-posts">
+      <h2>No posts yet</h2>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,2 +1,14 @@
 .env
 env/
+__pycache__/
+*.py[cod]
+insta/bin/
+insta/lib/
+insta/lib64
+insta/include/
+insta/pyvenv.cfg
+requirements-old.txt
+db.sqlite3
+/staticfiles/
+/media/posts/
+/media/images/

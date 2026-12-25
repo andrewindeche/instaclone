@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'navbar.html' %}
+<div class="ig-content">
+  <h2 class="ig-search-heading">
+    {% if query %}Results for "{{ query }}"{% else %}Suggestions for you{% endif %}
+  </h2>
+  <div class="ig-search-list">
+    {% for person in results %}
+    <div class="ig-suggestion ig-search-row">
+      <a href="{% url 'user_profile' username=person.user.username %}" class="ig-avatar"><img src="{{ person.profile_picture.url }}" alt=""></a>
+      <div class="ig-suggestion-info">
+        <a href="{% url 'user_profile' username=person.user.username %}" class="ig-username">{{ person.user.username }}</a>
+        <span class="ig-muted">{{ person.name|default:person.user.username }}</span>
+      </div>
+      {% if person.id in following_ids %}
+      <a href="{% url 'unfollow' person.id %}" class="ig-link-blue">Following</a>
+      {% else %}
+      <a href="{% url 'follow' person.id %}" class="ig-link-blue">Follow</a>
+      {% endif %}
+    </div>
+    {% empty %}
+    {% for person in suggestions %}
+    <div class="ig-suggestion ig-search-row">
+      <a href="{% url 'user_profile' username=person.user.username %}" class="ig-avatar"><img src="{{ person.profile_picture.url }}" alt=""></a>
+      <div class="ig-suggestion-info">
+        <a href="{% url 'user_profile' username=person.user.username %}" class="ig-username">{{ person.user.username }}</a>
+        <span class="ig-muted">{{ person.name|default:person.user.username }}</span>
+      </div>
+      {% if person.id in following_ids %}
+      <a href="{% url 'unfollow' person.id %}" class="ig-link-blue">Following</a>
+      {% else %}
+      <a href="{% url 'follow' person.id %}" class="ig-link-blue">Follow</a>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p class="ig-muted">No users found.</p>
+    {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

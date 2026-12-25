@@ -1,49 +1,33 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends 'base.html' %}
 {% load static %}
-{% load bootstrap4 %}
-<body>
-<html>
-<div class="container">
-    <div class="box">
-        <div class="heading"></div>
-      {% if form.errors %}
-      <p> Password or Username is incorrect </p>
+{% block body_class %}ig-auth-page{% endblock %}
+{% block content %}
+<div class="ig-auth">
+  {% include 'auth_showcase.html' %}
+  <section class="ig-auth-forms">
+    <div class="ig-auth-card">
+      <img src="{% static 'img/insta.png' %}" alt="Instagram" class="ig-auth-logo">
+      {% if form.non_field_errors or form.errors %}
+      <div class="ig-auth-error">Incorrect username or password.</div>
       {% endif %}
-        <form class="login-form" form action="/accounts/login/" method="post">
-          {% csrf_token %}
-          {% bootstrap_form form%}
-          <button class="login-button" button type="submit" title="login">Log In</button>
-          <input type="hidden" name="next" value="{{next}}">
-            <div class="separator">
-                <div class="line"></div>
-                <p>OR</p>
-                <div class="line"></div>
-            </div>
-            <div class="other">
-                <button class="fb-login-btn" type="button">
-                    <i class="fa fa-facebook-official fb-icon"></i>
-                    <span class="">Log in with Facebook</span>
-                </button>
-                <a class="forgot-password" href="">Forgot password?</a>
-            </div>
-        </form>
+      <form action="{% url 'login' %}" method="post">
+        {% csrf_token %}
+        <div class="ig-field">{{ form.username }}</div>
+        <div class="ig-field">{{ form.password }}</div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="ig-primary-btn">Log in</button>
+      </form>
+      <div class="ig-auth-divider">OR</div>
+      <a href="{% url 'password_reset' %}" class="ig-auth-alt">Forgot password?</a>
     </div>
-<div class="box">
-<p>Don't have an account? <a class="signup" href="/accounts/register">Sign Up</a></p>
+    <div class="ig-auth-switch">
+      Don't have an account? <a href="{% url 'django_registration_register' %}">Sign up</a>
+    </div>
+    <p class="ig-auth-get-app">Get the app</p>
+    <div class="ig-auth-badges">
+      <img src="{% static 'img/logo1.png' %}" alt="Get it on the App Store">
+      <img src="{% static 'img/logo2.png' %}" alt="Get it on Google Play">
+    </div>
+  </section>
 </div>
- <p class="text-center mt-4">Get the app</p>
- <div class="row">
-     <div class="col-md-1"></div>
-     <div class="col-md-5 mb-2">
-         <img src="{% static 'img/logo1.png' %}" alt="" width="100%" class="download">
-     </div>
-     <div class="col-md-5 mb-2">
-         <img src="{% static 'img/logo2.png' %}" alt="" width="100%" class="download">
-     </div>
-     <div class="col-md-1"></div>
- </div>
-</div>
-</body>
-</html>
 {% endblock %}

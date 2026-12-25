@@ -68,8 +68,8 @@ class Comment(models.Model):
         self.comment_body = new_comment
         self.save()
     @classmethod
-    def get_comments(cls,id):
-        comments = cls.objects.filter(image__id=id)
+    def get_comments(cls, id):
+        return cls.objects.filter(related_post_id=id)
 
     def __str__(self):
         return str(self.comments)
@@ -83,14 +83,14 @@ class Image(models.Model):
     created = models.DateTimeField(auto_now_add=True, null=True)
 
     class Meta:
-        ordering = ["?"]
+        ordering = ["-created", "-id"]
 
     def get_absolute_url(self):
         return f"/post/{self.id}"
 
     @property
     def get_all_comments(self):
-        return self.comments.all()
+        return self.comment_set.all()
 
     def save_image(self):
         self.save()

@@ -6,7 +6,19 @@ from .models import Profile, Image, Comment
 class commentForm(forms.ModelForm):
     class Meta:
         model = Comment
-        exclude = ['related_post', 'name' ,'created_on','image', 'user']
+        fields = ('comments',)
+        widgets = {
+            'comments': forms.TextInput(attrs={'placeholder': 'Add a comment...', 'autocomplete': 'off'}),
+        }
+
+
+class UploadPicForm(forms.ModelForm):
+    class Meta:
+        model = Image
+        fields = ('image', 'caption')
+        widgets = {
+            'caption': forms.Textarea(attrs={'placeholder': 'Write a caption...', 'rows': 3}),
+        }
 
 class UpdateUserForm(forms.ModelForm):
     email = forms.EmailField(max_length=254,help_text=False)

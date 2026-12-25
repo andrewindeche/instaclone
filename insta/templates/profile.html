@@ -1,300 +1,84 @@
-{% extends 'layout.html' %}
-{% block content %} {{block.super}}
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
 {% include 'navbar.html' %}
-<header>
-
-	<div class="container">
-		<div class="profile">
-			<div class="profile-image">
-    <div class="status-card">
-		<img class="status-card" src="{{ user.profile.profile_picture.url }}">
+{% include 'upload_modal.html' %}
+<div class="ig-content">
+  <header class="ig-profile-header">
+    <div class="ig-profile-avatar">
+      <span class="ig-avatar ig-avatar-xl"><img src="{{ profile.profile_picture.url }}" alt=""></span>
+    </div>
+    <div class="ig-profile-details">
+      <div class="ig-profile-top">
+        <h1 class="ig-profile-username">{{ profile.user.username }}</h1>
+        <button type="button" class="ig-secondary-btn" data-modal="editProfileModal">Edit profile</button>
+        <button type="button" class="ig-secondary-btn" data-modal="uploadModal">Create</button>
+        <form method="post" action="{% url 'logout' %}" class="ig-inline-form">
+          {% csrf_token %}
+          <button type="submit" class="ig-secondary-btn">Log out</button>
+        </form>
       </div>
-			</div>
-			<div class="profile-user-settings">
-				<h1 class="profile-user-name">{{ user.username }}</h1>
-				<div class="modal fade bd-example-modal-md" tabindex="1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-md ">
-                <div class="modal-content">
-                    <form action="" method="post" novalidate enctype="multipart/form-data" class="py-4 px-5 space-y-20">
-                        {% csrf_token%}
-                        {{ user_form}}
-                        {{ prof_form}}
-                        <button type="submit" class="btn btn-primary btn-sm"> Update Profile</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-				<button class="btn profile-edit-btn" data-toggle="modal" data-target=".bd-example-modal-md">Edit Profile</button>
-							<button class="btn profile-settings-btn" data-toggle="modal" data-target="#ModalCenter" aria-label="profile settings"><i class="fa fa-cog" aria-hidden="true">LOGOUT</i></button>
-							<div class="modal fade bd-example-modal-sm" id="ModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-			            <div class="modal-dialog modal-sm" role="document">
-			                <div class="modal-content">
-			                    <div class="modal-body">
-			                        <hr>
-			                        <a class="D-block mx-auto" href="{% url 'logout' %}">Log Out</a>
-			                        <hr>
-			                        <a class="D-block mx-auto" href="" data-dismiss="modal">Close</a>
-			                    </div>
-
-			                </div>
-			            </div>
-			        </div>
-
-			</div>
-
-			<div class="profile-stats">
-
-				<ul>
-					<li><span class="profile-stat-count">164</span> posts</li>
-					<li><span class="profile-stat-count">188</span> followers</li>
-					<li><span class="profile-stat-count">206</span> following</li>
-				</ul>
-
-			</div>
-
-			<div class="profile-bio">
-
-				<p><span class="profile-real-name">{{ user.username }}</span><br>
-				{{ user.profile.bio }}</p>
-			</div>
-
-		</div>
-		<!-- End of profile section -->
-
-	</div>
-	<!-- End of container -->
-
-</header>
-
-<main>
-
-	<div class="container">
-
-		<div class="gallery">
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/children.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 56</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 2</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/drake.jpg" class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 89</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 5</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/bmw.png" class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Gallery</span><i class="fas fa-clone" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 42</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 1</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/lt.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Video</span><i class="fas fa-video" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 38</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 0</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/car5.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Gallery</span><i class="fas fa-clone" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 47</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 1</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="https://images.unsplash.com/photo-1515023115689-589c33041d3c?w=500&h=500&fit=crop" class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 94</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 3</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/kn.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Gallery</span><i class="fas fa-clone" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 52</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 4</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/s11.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 66</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 2</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/s10.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Gallery</span><i class="fas fa-clone" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 45</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 0</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/car1.jpg"  class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 34</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 1</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="/static/img/car3.jpeg" class="gallery-image" alt="">
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 41</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 0</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-			<div class="gallery-item" tabindex="0">
-
-				<img src="https://images.unsplash.com/photo-1423012373122-fff0a5d28cc9?w=500&h=500&fit=crop" class="gallery-image" alt="">
-
-				<div class="gallery-item-type">
-
-					<span class="visually-hidden">Video</span><i class="fas fa-video" aria-hidden="true"></i>
-
-				</div>
-
-				<div class="gallery-item-info">
-
-					<ul>
-						<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 30</li>
-						<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 2</li>
-					</ul>
-
-				</div>
-
-			</div>
-
-		</div>
-		<!-- End of gallery -->
-
-		<div class="loader"></div>
-
-	</div>
-	<!-- End of container -->
-
-</main>
+      <ul class="ig-profile-stats">
+        <li><strong>{{ posts_count }}</strong> posts</li>
+        <li><strong>{{ followers_count }}</strong> followers</li>
+        <li><strong>{{ following_count }}</strong> following</li>
+      </ul>
+      <div class="ig-profile-bio">
+        <span class="ig-profile-name">{{ profile.name|default:profile.user.username }}</span>
+        <p>{{ profile.bio }}</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="ig-profile-tabs">
+    <span class="ig-profile-tab active">POSTS</span>
+  </nav>
+
+  <div class="ig-grid">
+    {% for post in images %}
+    <a href="{% url 'index' %}#post-{{ post.id }}" class="ig-grid-item">
+      {% if post.image %}
+      <img src="{{ post.image.url }}" alt="{{ post.caption }}">
+      {% endif %}
+      <div class="ig-grid-overlay">
+        <span><i class="fa fa-heart" aria-hidden="true"></i> {{ post.total_likes }}</span>
+        <span><i class="fa fa-comment" aria-hidden="true"></i> {{ post.get_all_comments.count }}</span>
+      </div>
+    </a>
+    {% endfor %}
+    {% for item in samples %}
+    <div class="ig-grid-item">
+      <img src="{{ item.image }}" alt="">
+      <div class="ig-grid-overlay">
+        <span><i class="fa fa-heart" aria-hidden="true"></i> {{ item.likes }}</span>
+        <span><i class="fa fa-comment" aria-hidden="true"></i> {{ item.comments }}</span>
+      </div>
+    </div>
+    {% endfor %}
+    {% if not samples %}
+    <div class="ig-no-posts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <h2>No posts yet</h2>
+      <p>When you share a photo, it will appear here and on the home feed.</p>
+      <button type="button" class="ig-primary-btn" data-modal="uploadModal">Create your first post</button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div id="editProfileModal" class="ig-modal" aria-hidden="true">
+  <div class="ig-modal-backdrop" data-close-modal></div>
+  <div class="ig-modal-box" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle">
+    <div class="ig-dialog-header">
+      <h2 id="editProfileModalTitle">Edit profile</h2>
+      <button type="button" class="ig-icon-btn" data-close-modal aria-label="Close">&times;</button>
+    </div>
+    <form method="post" action="{% url 'profile' %}" enctype="multipart/form-data" class="ig-dialog-form">
+      {% csrf_token %}
+      {{ user_form.as_p }}
+      {{ prof_form.as_p }}
+      <button type="submit" class="ig-primary-btn">Save changes</button>
+    </form>
+  </div>
+</div>
 {% endblock %}
